@@ -166,6 +166,9 @@ pub fn part2(input: &[u8]) -> u32 {
 mod tests {
     use super::*;
 
+    const PART1_ANSWER: u32 = 3397;
+    const PART2_ANSWER: u32 = 5515;
+
     #[test]
     fn test_part1() {
         assert_eq!(part1("obbvb".as_bytes()), 16, "obbvb failed");
@@ -198,26 +201,26 @@ mod tests {
     fn test_part1_with_file() {
         let input = include_bytes!("../input/2026/day2.txt");
         let input = &input[..input.len() - 1];
-        assert_eq!(part1(input), 3397);
+        assert_eq!(part1(input), PART1_ANSWER);
     }
 
     #[test]
     fn test_part1_simd_with_file() {
         let input = include_bytes!("../input/2026/day2.txt");
         let input = &input[..input.len() - 1];
-        assert_eq!(part1_simd(input), 3397);
+        assert_eq!(part1_simd(input), PART1_ANSWER);
     }
 
     #[test]
     fn test_part2_with_file() {
         let input = include_bytes!("../input/2026/day2.txt");
         let input = &input[..input.len() - 1];
-        assert_eq!(part2(input), 5515);
+        assert_eq!(part2(input), PART2_ANSWER);
     }
     #[test]
     fn test_part2_fast_with_file() {
         let input = include_bytes!("../input/2026/day2.txt");
         let input = &input[..input.len() - 1];
-        assert_eq!(part2_fast(input), 5515);
+        assert_eq!(part2_fast(input), PART2_ANSWER);
     }
 }

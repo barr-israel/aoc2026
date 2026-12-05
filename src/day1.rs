@@ -129,16 +129,19 @@ pub fn part2(input: &[u8]) -> u32 {
 mod tests {
     use super::*;
 
+    const PART1_ANSWER: u32 = 112105312;
+    const PART2_ANSWER: u32 = 142554384;
+
     #[test]
     fn test_part1_with_file() {
         let input = include_bytes!("../input/2026/day1.txt");
         let input = &input[..input.len() - 1];
-        assert_eq!(part1(input), 112105312);
+        assert_eq!(part1(input), PART1_ANSWER);
     }
     #[test]
     fn test_part2_with_file() {
         let input = include_bytes!("../input/2026/day1.txt");
         let input = &input[..input.len() - 1];
-        assert_eq!(part2(input), 142554384);
+        assert_eq!(part2(input), PART2_ANSWER);
     }
 }

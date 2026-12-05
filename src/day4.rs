@@ -84,10 +84,6 @@ pub fn part2(input: &[u8]) -> u32 {
         .sum()
 }
 
-fn u8str(input: &[u8]) -> &str {
-    std::str::from_utf8(input).unwrap()
-}
-
 fn handle_barcode_onehot_transposed(barcode: &[u8]) -> u32 {
     // check lengths until minimum allowed is found
     'length_loop: for possible_length in 1..barcode.len() {
@@ -176,6 +172,9 @@ fn handle_barcode(barcode: &[u8], prefix_buf: &mut Vec<u8>) -> u32 {
 mod tests {
     use super::*;
 
+    const PART1_ANSWER: u32 = 7909;
+    const PART2_ANSWER: u32 = 1989;
+
     #[test]
     fn test_part1() {
         assert_eq!(part1(b"rgbrgbrgbr"), 3, "rgbrgbrgbr failed");
@@ -227,5 +226,47 @@ b?g??
             "full run failed"
         );
         assert_eq!(part2(b"rrbbgg"), 6, "rgbbgr failed");
+    }
+
+    #[test]
+    fn test_part1_with_file() {
+        let input = include_bytes!("../input/2026/day4.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part1(input), PART1_ANSWER);
+    }
+
+    #[test]
+    fn test_part1_onehot_with_file() {
+        let input = include_bytes!("../input/2026/day4.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part1_onehot(input), PART1_ANSWER);
+    }
+
+    #[test]
+    fn test_part1_onehot_transposed_with_file() {
+        let input = include_bytes!("../input/2026/day4.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part1_onehot_transposed(input), PART1_ANSWER);
+    }
+
+    #[test]
+    fn test_part2_with_file() {
+        let input = include_bytes!("../input/2026/day4.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part2(input), PART2_ANSWER);
+    }
+
+    #[test]
+    fn test_part2_onehot_with_file() {
+        let input = include_bytes!("../input/2026/day4.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part2_onehot(input), PART2_ANSWER);
+    }
+
+    #[test]
+    fn test_part2_onehot_transposed_with_file() {
+        let input = include_bytes!("../input/2026/day4.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part2_onehot_transposed(input), PART2_ANSWER);
     }
 }

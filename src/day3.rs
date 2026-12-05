@@ -151,6 +151,9 @@ fn check_skew_square(
 mod tests {
     use super::*;
 
+    const PART1_ANSWER: u32 = 298;
+    const PART2_ANSWER: u32 = 1119;
+
     #[test]
     fn test_part1() {
         assert_eq!(
@@ -306,5 +309,33 @@ mod tests {
             196,
             "input 7 failed"
         );
+    }
+
+    #[test]
+    fn test_part1_with_file() {
+        let input = include_bytes!("../input/2026/day3.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part1(input), PART1_ANSWER);
+    }
+
+    #[test]
+    fn test_part1_naive_with_file() {
+        let input = include_bytes!("../input/2026/day3.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part1_naive(input), PART1_ANSWER);
+    }
+
+    #[test]
+    fn test_part2_with_file() {
+        let input = include_bytes!("../input/2026/day3.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part2(input), PART2_ANSWER);
+    }
+
+    #[test]
+    fn test_part2_old_with_file() {
+        let input = include_bytes!("../input/2026/day3.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part2_old(input), PART2_ANSWER);
     }
 }
