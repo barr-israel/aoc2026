@@ -9,9 +9,7 @@ pub fn part1(input: &[u8]) -> String {
 
 pub fn part1_inner(input: &[u8]) -> Vec<u8> {
     let (seed, start, length) = parse_input(input);
-    (start..start + length)
-        .map(|position| find_origin(seed, position))
-        .collect()
+    day8_solve_f32(seed, start, length)
 }
 
 fn parse_input(input: &[u8]) -> (&[u8], usize, usize) {
@@ -39,27 +37,48 @@ pub fn part2(input: &[u8]) -> String {
     String::from_utf8(part2_inner(input)).unwrap()
 }
 
-fn find_origin(seed: &[u8], mut position: usize) -> u8 {
-    let length = seed.len();
-    while position >= length {
-        let pos_after_seed = position - length;
-        // quadratic formula to find largest window thats under position = the window that wrote it
-        let window_index = ((8 * pos_after_seed + 1).isqrt() - 1) / 2;
-        let window_start = window_index * (window_index + 1) / 2;
-        let window_last = window_index * 2;
-        let offset_within_window = pos_after_seed - window_start;
-        position = window_last - offset_within_window;
-    }
-    seed[position]
-}
-
 pub fn part2_inner(input: &[u8]) -> Vec<u8> {
     let (seed, start, length) = parse_input(input);
-    let real_start = start + 100000000000000;
-    (real_start..real_start + length)
-        .map(|position| find_origin(seed, position))
-        .collect()
+    day8_solve_f64(seed, start + 100000000000000, length)
 }
+
+macro_rules! impl_day8 {
+    ($f:ty) => {
+        paste::paste! {
+                fn [<step_back_ $f>](seed_length: $f, position: $f) -> $f {
+                    let pos_after_seed = position - seed_length;
+                    // quadratic formula to find largest window thats under position = the window that wrote it
+                    let window_index = (((8. * pos_after_seed + 1.).sqrt() - 1.) / 2.).floor();
+                    let window_start = window_index * (window_index + 1.) / 2.;
+                    let window_last = window_index * 2.;
+                    let offset_within_window = pos_after_seed - window_start;
+                    window_last - offset_within_window
+                }
+
+        fn [<day8_solve_ $f>](seed: &[u8], start: usize, length: usize) -> Vec<u8> {
+            let mut positions = (start..start + length)
+                .map(|p| p as $f)
+                .collect::<Vec<_>>();
+            let float_length = seed.len() as $f;
+            let mut changed = true;
+            while changed{
+                changed = false;
+                for position in positions.iter_mut() {
+                    if *position >= float_length {
+                        changed = true;
+                        *position = [<step_back_ $f>](float_length, *position);
+                    }
+                }
+            }
+            positions.into_iter().map(|p| seed[p as usize]).collect()
+        }
+
+                }
+    };
+}
+
+impl_day8!(f32);
+impl_day8!(f64);
 
 #[cfg(test)]
 mod tests {
