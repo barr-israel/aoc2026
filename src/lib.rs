@@ -8,6 +8,7 @@ pub mod day5;
 pub mod day6;
 pub mod day7a;
 pub mod day7b;
+pub mod day8;
 pub mod util;
 
 aoc_lib! { year = 2026 }
