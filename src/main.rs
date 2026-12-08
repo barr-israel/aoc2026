@@ -1,9 +1,9 @@
 use std::fs;
 
-use aoc2026::day6::{self, part2_inner};
+use aoc2026::day7b;
 
 pub fn main() {
-    let input = fs::read("input/2026/day6.txt").unwrap();
+    let input = fs::read("input/2026/day7.txt").unwrap();
     let input = &input[..input.len() - 1];
     //     let input = b"7-8
     // 6-9,8
@@ -16,9 +16,10 @@ pub fn main() {
     // let input = fs::read_to_string("test_inputs/day1.txt").unwrap();
     let mut bb = 0;
     for _ in 0..1 {
-        let (x, y) = part2_inner(input, (47, 30), (29, 59), (56, 35), 2026);
-        println!("{x},{y}");
-        // bb += std::hint::black_box(day6::part2_inner(std::hint::black_box(input)));
+        bb += std::hint::black_box(
+            day7b::part2_inner(std::hint::black_box(input), day7b::parse_name(b"X")).0,
+        );
+        // bb += std::hint::black_box(day7::part1(std::hint::black_box(input)));
     }
     println!("{bb}");
 }

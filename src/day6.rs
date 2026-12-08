@@ -326,13 +326,19 @@ mod tests {
     use super::*;
 
     const PART1_ANSWER: i32 = 1365;
-    const PART2_ANSWER: i32 = 43595896;
+    const PART2_ANSWER: &str = "35,51";
 
     #[test]
     fn test_part1_input() {
         let input = include_bytes!("../input/2026/day6.txt");
         let input = &input[..input.len() - 1];
         assert_eq!(part1(input), PART1_ANSWER);
+    }
+    #[test]
+    fn test_part2_input() {
+        let input = include_bytes!("../input/2026/day6.txt");
+        let input = &input[..input.len() - 1];
+        assert_eq!(part2(input), PART2_ANSWER);
     }
 
     #[test]
