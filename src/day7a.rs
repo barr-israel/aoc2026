@@ -109,21 +109,6 @@ pub fn part1_inner(input: &[u8]) -> (i32, i32) {
     shovel_pos
 }
 
-fn print_map(mut instructions: HashMap<u64, Instruction>) {
-    let names: Vec<u64> = instructions.keys().copied().collect();
-    let mut map = vec![vec![b' '; 20000]; 20000];
-    for name in names {
-        println!("computing {name}");
-        let (x, y) = compute_absolute_position(&mut instructions, name);
-        map[y as usize][x as usize] = b'X';
-    }
-    let mut stdout = std::io::stdout().lock();
-    for row in map {
-        stdout.write_all(&row).unwrap();
-        stdout.write_all(b"\n").unwrap();
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
